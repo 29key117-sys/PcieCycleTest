@@ -81,7 +81,7 @@ jobs:
           set -euo pipefail
           make -C BaseTools -j"$(nproc)"
 
-          - name: Build PcieCycleTest.efi
+      - name: Build PcieCycleTest.efi
         shell: bash
         working-directory: edk2
         env:
@@ -101,24 +101,7 @@ jobs:
             -b "${BUILD_TARGET}" \
             -p MdeModulePkg/MdeModulePkg.dsc \
             -m PcieTestPkg/PcieCycleTest/PcieCycleTest.inf
-        shell: bash
-        working-directory: edk2
-        env:
-          BUILD_TARGET: ${{ inputs.build_target || 'RELEASE' }}
-        run: |
-          set -euo pipefail
-          export WORKSPACE="$PWD"
-          export PACKAGES_PATH="$PWD"
-          export PYTHON_COMMAND=python3
-          source edksetup.sh BaseTools
-
-          build \
-            -a X64 \
-            -t GCC \
-            -b "${BUILD_TARGET}" \
-            -p MdeModulePkg/MdeModulePkg.dsc \
-            -m PcieTestPkg/PcieCycleTest/PcieCycleTest.inf
-
+     
       - name: Collect and inspect EFI image
         shell: bash
         env:
