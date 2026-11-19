@@ -90,6 +90,7 @@ jobs:
           set -euo pipefail
           export WORKSPACE="$PWD"
           export PACKAGES_PATH="$PWD"
+          export PYTHON_COMMAND=python3
           source edksetup.sh BaseTools
 
           build \
