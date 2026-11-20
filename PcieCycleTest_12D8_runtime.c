@@ -385,7 +385,7 @@ STATIC EFI_STATUS LoadBaseline (EFI_FILE_PROTOCOL *Root, BASELINE_ENTRY *Entries
   Status = ReadSmallFile (Root, BASELINE_FILE_NAME, Buffer, sizeof (Buffer), &Size);
   if (EFI_ERROR (Status)) return Status;
 
-  while (I + 20U <= Size) {
+  while (I + 17U <= Size) {
     if (ParseHex (&Buffer[I], 2, &V1) && Buffer[I+2] == ':' &&
         ParseHex (&Buffer[I+3], 2, &V2) && Buffer[I+5] == ':' &&
         ParseHex (&Buffer[I+6], 1, &V3) && Buffer[I+7] == ' ' &&
