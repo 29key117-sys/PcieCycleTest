@@ -25,6 +25,7 @@
 #include <Uefi.h>
 #include <Library/BaseLib.h>
 #include <Library/BaseMemoryLib.h>
+#include <Library/MemoryAllocationLib.h>
 #include <Library/PciSegmentLib.h>
 #include <Library/PrintLib.h>
 #include <Library/UefiBootServicesTableLib.h>
@@ -638,7 +639,7 @@ EFI_STATUS EFIAPI UefiMain (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTabl
   BOOLEAN Pass, TopologyChanged, SpeedChanged, WidthChanged, StopRequested;
   BOOLEAN HavePrevious;
 
-  UNREFERENCED_PARAMETER (SystemTable);
+  (VOID)SystemTable;
   Status = ParseOptions (ImageHandle, &Options);
   if (EFI_ERROR (Status)) {
     PrintUsage ();
