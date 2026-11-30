@@ -980,7 +980,7 @@ STATIC VOID PrintFinalIteration (
 
   for (Index = 0; Index < CurrentCount; ++Index) {
     Print (
-      "%04x%04x %02x:%02x:%x %08x   %08u %08x  %08x  %08x\r\n",
+      L"%04x%04x %02x:%02x:%x %08x   %08u %08x  %08x  %08x\r\n",
       Current[Index].DeviceId,
       Current[Index].VendorId,
       Current[Index].Bus,
@@ -1110,7 +1110,7 @@ EFI_STATUS EFIAPI UefiMain (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTabl
 
   for (Index = 0; Index < CurrentCount; ++Index) {
     AsciiSPrint (Line, sizeof (Line),
-      L"%04x%04x %02x:%02x:%x %08x   %08u %08x  %08x  %08x\r\n",
+      "%04x%04x %02x:%02x:%x %08x   %08u %08x  %08x  %08x\r\n",
       Current[Index].DeviceId, Current[Index].VendorId,
       Current[Index].Bus, Current[Index].Device, Current[Index].Function,
       Current[Index].LinkControlStatus, Iteration,
