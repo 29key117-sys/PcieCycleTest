@@ -37,8 +37,8 @@
 #include <Protocol/SimpleFileSystem.h>
 
 #define PROGRAM_NAME             L"PcieCycleTest"
-#define PROGRAM_VERSION          L"V1.0b_20261130"
-#define PROGRAM_VERSION_ASCII    "V1.0b_20261130"
+#define PROGRAM_VERSION          L"V1.1_20261130"
+#define PROGRAM_VERSION_ASCII    "V1.1_20261130"
 
 #define TEST_TOTAL_DECIMAL       100U
 #define TARGET_VENDOR_ID         0x12D8U
